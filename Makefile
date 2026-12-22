@@ -200,3 +200,9 @@ clean:
 	rm -Rf bin locallinks web/static/app.js web/static/app.js.map web/static/sw.js web/static/css/tailwind.css docs/dist docs/static/js/gen
 
 .PHONY: all kitcheck patternreport setupvenv venvpath ui uiprod server build run watch test docs docsrun docsjs ghpages liftcheck soundtest templates resymlink checklinks deploy prodlogs checkpromote deploydev devlogs verifydomain domains domainstatus clean
+
+check-binaries: ## Fail if an executable, an archive, or a binary file over 1 MB is tracked
+	scripts/local-ci check-binaries
+
+hooks: ## Install local-ci's pre-commit and pre-push hooks
+	scripts/local-ci install-hook
